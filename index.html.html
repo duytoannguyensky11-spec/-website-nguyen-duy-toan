@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Trang giới thiệu bản thân của Nguyễn Duy Toàn — học sinh lớp 10 yêu thích thể thao, công nghệ và khám phá kiến thức mới." />
+  <title>Nguyễn Duy Toàn — Trang cá nhân</title>
+  <style>
+    :root {
+      --bg: #080d1b;
+      --bg-soft: #0d1428;
+      --panel: rgba(18, 28, 52, .74);
+      --panel-strong: #111b33;
+      --text: #f3f6ff;
+      --muted: #a5b2cc;
+      --line: rgba(173, 196, 255, .14);
+      --blue: #68a6ff;
+      --cyan: #6de6e0;
+      --purple: #a58bff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 4%, rgba(67, 104, 220, .18), transparent 34%),
+        radial-gradient(ellipse at 10% 38%, rgba(46, 197, 205, .08), transparent 28%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .ambient { position: fixed; pointer-events: none; z-index: -1; border-radius: 50%; filter: blur(80px); opacity: .18; }
+    .ambient.one { width: 260px; height: 260px; background: #4b79ff; top: 18%; right: -120px; }
+    .ambient.two { width: 220px; height: 220px; background: #16d5ce; bottom: 8%; left: -130px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(8, 13, 27, .78);
+      border-bottom: 1px solid rgba(173, 196, 255, .09);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; color: #06101d; background: linear-gradient(135deg, var(--cyan), var(--blue)); box-shadow: 0 8px 28px rgba(87, 174, 255, .23); font-size: 18px; }
+    .brand span:last-child { font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta { color: var(--text) !important; border: 1px solid var(--line); padding: 9px 14px; border-radius: 999px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 12px; padding: 8px 11px; cursor: pointer; }
+
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 70px; padding: 76px 0 88px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 12px; border: 1px solid rgba(109, 230, 224, .22); border-radius: 999px; background: rgba(55, 185, 185, .07); color: #a9f6f0; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .live-dot { width: 7px; height: 7px; border-radius: 100%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+    h1 { font-size: clamp(46px, 6vw, 76px); letter-spacing: -.065em; line-height: 1.04; margin: 25px 0 22px; font-weight: 850; }
+    .gradient-text { background: linear-gradient(105deg, #f5f8ff 10%, #91c2ff 52%, #77eee5 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); max-width: 570px; font-size: 17px; margin: 0 0 30px; }
+    .hero-copy strong { color: var(--text); font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 14px; font-weight: 750; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #071222; background: linear-gradient(110deg, var(--cyan), #8dbbff); box-shadow: 0 12px 28px rgba(82, 183, 222, .16); }
+    .btn-secondary { background: rgba(255,255,255,.025); border-color: var(--line); color: var(--text); }
+    .btn-secondary:hover { border-color: rgba(109, 230, 224, .45); }
+    .quick-facts { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 37px; color: var(--muted); font-size: 12px; }
+    .quick-facts span { display: flex; align-items: center; gap: 8px; }
+    .fact-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(126, 158, 255, .1); color: #9ec6ff; font-size: 14px; }
+
+    .hero-visual { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(100%, 410px); aspect-ratio: 1; border: 1px solid rgba(142, 176, 255, .12); border-radius: 50%; transform: rotate(-20deg); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(109, 230, 224, .12); border-radius: 50%; inset: 25px; }
+    .orbit::after { inset: 58px; border-color: rgba(165, 139, 255, .13); }
+    .profile-card { position: relative; width: min(100%, 335px); padding: 25px; border: 1px solid rgba(177, 199, 255, .2); border-radius: 28px; background: linear-gradient(145deg, rgba(26, 40, 72, .92), rgba(10, 18, 36, .9)); box-shadow: var(--shadow); transform: rotate(2deg); overflow: hidden; }
+    .profile-card::before { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: rgba(75, 150, 255, .13); filter: blur(35px); top: -100px; right: -65px; }
+    .card-top { position: relative; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .card-status { display: inline-flex; gap: 7px; align-items: center; color: #9ff3da; font-size: 11px; letter-spacing: 0; text-transform: none; }
+    .avatar { position: relative; width: 142px; height: 142px; margin: 32px auto 24px; display: grid; place-items: center; border-radius: 38px; background: linear-gradient(140deg, #78eadf, #6a9fff 58%, #a58bff); box-shadow: 0 18px 45px rgba(61, 138, 255, .22); transform: rotate(-5deg); }
+    .avatar span { font-size: 76px; color: #081326; font-weight: 900; letter-spacing: -.1em; transform: rotate(5deg); }
+    .avatar .spark { position: absolute; width: 34px; height: 34px; top: -10px; right: -10px; display: grid; place-items: center; background: #f1f5ff; color: #293a70; border-radius: 13px; font-size: 17px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .profile-name { position: relative; margin: 0; text-align: center; font-size: 24px; letter-spacing: -.04em; }
+    .profile-role { position: relative; text-align: center; color: var(--muted); margin: 5px 0 20px; font-size: 13px; }
+    .profile-tags { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .tag { padding: 6px 10px; border-radius: 999px; background: rgba(133, 166, 255, .09); color: #c5d8ff; border: 1px solid rgba(151, 180, 255, .14); font-size: 11px; }
+    .float-chip { position: absolute; display: flex; align-items: center; gap: 9px; padding: 11px 14px; background: rgba(15, 24, 46, .92); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 15px 45px rgba(0,0,0,.25); color: var(--text); font-size: 12px; font-weight: 700; animation: float 5s ease-in-out infinite; }
+    .float-chip .emoji { font-size: 19px; }
+    .chip-one { top: 54px; right: -4px; }
+    .chip-two { left: -8px; bottom: 78px; animation-delay: -2.5s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    section { padding: 70px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-kicker { color: var(--cyan); font-size: 12px; letter-spacing: .14em; font-weight: 800; text-transform: uppercase; margin-bottom: 9px; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 43px); line-height: 1.15; letter-spacing: -.05em; }
+    .section-desc { color: var(--muted); margin: 14px 0 0; max-width: 630px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .panel { border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); box-shadow: 0 14px 45px rgba(0,0,0,.12); }
+    .about-main { padding: 30px; }
+    .about-main p { color: var(--muted); margin: 0 0 16px; }
+    .about-main p:last-child { margin-bottom: 0; }
+    .about-main strong { color: var(--text); }
+    .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat { padding: 23px; display: flex; flex-direction: column; justify-content: center; min-height: 145px; }
+    .stat-number { font-size: 31px; font-weight: 850; letter-spacing: -.06em; color: #a5d4ff; }
+    .stat-label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .interest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .interest-card { padding: 23px; min-height: 222px; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+    .interest-card:hover { transform: translateY(-5px); border-color: rgba(109, 230, 224, .32); background: rgba(22, 35, 63, .87); }
+    .interest-icon { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 15px; font-size: 24px; margin-bottom: 23px; background: linear-gradient(145deg, rgba(109,230,224,.15), rgba(104,166,255,.13)); border: 1px solid rgba(141, 197, 255, .14); }
+    .interest-card h3, .project-card h3 { margin: 0 0 9px; font-size: 16px; letter-spacing: -.02em; }
+    .interest-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .goals-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 22px; align-items: stretch; }
+    .quote-panel { position: relative; min-height: 270px; padding: 31px; overflow: hidden; background: linear-gradient(145deg, rgba(34, 53, 94, .8), rgba(13, 22, 43, .86)); }
+    .quote-mark { font-size: 66px; line-height: .8; color: var(--cyan); opacity: .85; font-family: Georgia, serif; }
+    .quote-panel blockquote { margin: 20px 0; font-size: 21px; letter-spacing: -.035em; line-height: 1.45; font-weight: 700; }
+    .quote-panel p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+    .goal-list { padding: 11px 28px; }
+    .goal-row { display: grid; grid-template-columns: 43px 1fr; gap: 16px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .goal-row:last-child { border-bottom: 0; }
+    .goal-num { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; background: rgba(104,166,255,.11); color: #a4c9ff; font-size: 12px; font-weight: 800; }
+    .goal-row h3 { font-size: 15px; margin: 0 0 4px; }
+    .goal-row p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project-card { padding: 24px; min-height: 225px; display: flex; flex-direction: column; align-items: flex-start; }
+    .project-type { display: inline-flex; padding: 6px 10px; margin-bottom: 18px; background: rgba(165,139,255,.1); border: 1px solid rgba(165,139,255,.17); color: #c7b9ff; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .project-card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .project-foot { margin-top: auto; padding-top: 20px; color: #a4d8ff; font-size: 12px; font-weight: 700; }
+
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 34px; background: linear-gradient(110deg, rgba(34, 62, 103, .76), rgba(17, 27, 52, .85)); }
+    .contact-panel h2 { max-width: 600px; font-size: clamp(27px, 4vw, 38px); }
+    .contact-panel p { margin: 13px 0 0; color: var(--muted); max-width: 560px; }
+    .contact-spark { width: 85px; height: 85px; flex: 0 0 85px; display: grid; place-items: center; border: 1px solid rgba(109,230,224,.2); color: var(--cyan); border-radius: 25px; background: rgba(109,230,224,.08); font-size: 36px; transform: rotate(8deg); }
+    footer { padding: 28px 0 36px; color: #8390ad; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 23px; }
+    .footer-inner strong { color: #c8d6f3; }
+    .back-top { color: #b9d8ff; }
+
+
+    .study-upload { margin-top: 22px; padding: 28px; }
+    .study-upload-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .study-upload-head h3 { margin: 0 0 7px; font-size: 20px; letter-spacing: -.03em; }
+    .study-upload-head p { margin: 0; color: var(--muted); font-size: 13px; max-width: 650px; }
+    .upload-count { flex: 0 0 auto; border: 1px solid rgba(109,230,224,.2); color: #a9f6f0; background: rgba(55,185,185,.07); border-radius: 999px; padding: 7px 11px; font-size: 11px; font-weight: 800; }
+    .upload-drop { display: flex; align-items: center; justify-content: center; gap: 15px; min-height: 145px; padding: 22px; border: 1.5px dashed rgba(109,230,224,.38); border-radius: 18px; background: rgba(109,230,224,.045); text-align: left; cursor: pointer; transition: .2s ease; }
+    .upload-drop:hover, .upload-drop.dragover { border-color: var(--cyan); background: rgba(109,230,224,.1); transform: translateY(-2px); }
+    .upload-symbol { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; border-radius: 16px; background: rgba(109,230,224,.13); color: var(--cyan); font-size: 25px; }
+    .upload-drop strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 3px; }
+    .upload-drop small { color: var(--muted); font-size: 12px; }
+    .upload-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .upload-input:focus-visible + .upload-drop { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .upload-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 12px; }
+    .upload-status { min-height: 20px; color: var(--muted); font-size: 12px; }
+    .upload-list { display: grid; gap: 10px; }
+    .upload-empty { padding: 18px; border: 1px solid var(--line); border-radius: 14px; text-align: center; color: var(--muted); font-size: 13px; }
+    .upload-file { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+    .upload-file-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .upload-file-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; background: rgba(104,166,255,.12); color: #a4c9ff; }
+    .upload-file-name { color: var(--text); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .upload-file-info { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .upload-file-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .upload-action { border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: rgba(255,255,255,.04); color: var(--text); font-size: 11px; font-weight: 750; transition: .2s; }
+    .upload-action:hover { border-color: rgba(109,230,224,.4); color: var(--cyan); }
+    .upload-action.delete:hover { border-color: rgba(255,130,130,.4); color: #ff9b9b; }
+    .upload-note { margin: 14px 0 0; color: #91a0bd; font-size: 11px; line-height: 1.6; }
+    .contact-details { display: grid; gap: 12px; min-width: min(100%, 300px); }
+    .contact-link { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.035); transition: .2s ease; }
+    .contact-link:hover { border-color: rgba(109,230,224,.38); transform: translateY(-2px); }
+    .contact-link-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: rgba(109,230,224,.1); color: var(--cyan); font-size: 17px; flex: 0 0 36px; }
+    .contact-link small { display: block; color: var(--muted); font-size: 10px; }
+    .contact-link strong { display: block; color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 9px 18px; color: #aab7d0; }
+    .footer-contact a { transition: color .2s ease; }
+    .footer-contact a:hover { color: var(--cyan); }
+    @media (max-width: 680px) {
+      .study-upload { padding: 20px; }
+      .study-upload-head { flex-direction: column; gap: 10px; }
+      .upload-drop { justify-content: flex-start; min-height: 125px; padding: 16px; }
+      .upload-file { align-items: flex-start; flex-direction: column; }
+      .upload-file-actions { width: 100%; }
+      .upload-action { flex: 1; }
+      .contact-panel { flex-direction: column; }
+      .contact-details { width: 100%; }
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+    @media (max-width: 900px) {
+      .hero { gap: 30px; grid-template-columns: 1.05fr .95fr; min-height: auto; }
+      .hero-visual { min-height: 390px; }
+      .profile-card { width: 300px; }
+      .orbit { width: 350px; }
+      .interest-grid { grid-template-columns: repeat(2, 1fr); }
+      .interest-card { min-height: 195px; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .project-card:last-child { grid-column: 1 / -1; min-height: 185px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, 520px); }
+      .nav { min-height: 67px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 67px; left: 0; right: 0; padding: 18px 22px 22px; background: rgba(8, 13, 27, .97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 7px 0; }
+      .nav-cta { text-align: center; }
+      .hero { grid-template-columns: 1fr; padding: 55px 0 56px; gap: 25px; }
+      h1 { font-size: clamp(45px, 13vw, 65px); }
+      .hero-copy { font-size: 15px; }
+      .hero-visual { min-height: 405px; margin-top: 0; }
+      .orbit { width: min(88vw, 360px); }
+      .profile-card { width: min(82vw, 315px); }
+      .chip-one { right: 0; top: 43px; }
+      .chip-two { left: -1px; bottom: 59px; }
+      section { padding: 53px 0; }
+      .about-grid, .goals-layout { grid-template-columns: 1fr; }
+      .about-main { padding: 24px; }
+      .stat { min-height: 125px; padding: 18px; }
+      .interest-grid { gap: 12px; }
+      .interest-card { padding: 18px; min-height: 210px; }
+      .interest-icon { margin-bottom: 17px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card, .project-card:last-child { grid-column: auto; min-height: 190px; }
+      .contact-panel { padding: 25px; align-items: flex-start; }
+      .contact-spark { width: 55px; height: 55px; flex-basis: 55px; border-radius: 17px; font-size: 24px; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+      .quick-facts { gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient one" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#home" aria-label="Về đầu trang">
+        <span class="brand-mark">T.</span><span>TOÀN<span style="color:var(--cyan)">.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Mở menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Về mình</a>
+        <a href="#interests">Sở thích</a>
+        <a href="#goals">Mục tiêu</a>
+        <a href="#projects">Góc học tập</a>
+        <a class="nav-cta" href="#contact">Kết nối ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> Xin chào, rất vui được gặp bạn</div>
+        <h1>Mình là<br><span class="gradient-text">Nguyễn Duy Toàn.</span></h1>
+        <p class="hero-copy">Một học sinh lớp 10 thích <strong>khám phá công nghệ, thể thao và những kiến thức mới</strong>. Mình luôn tin rằng mỗi ngày đều có điều thú vị để học hỏi và một cơ hội để tiến bộ hơn hôm qua.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#about">Khám phá về mình <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="#interests">Điều mình yêu thích <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="quick-facts" aria-label="Thông tin nhanh">
+          <span><i class="fact-icon" aria-hidden="true">🎓</i> Học sinh lớp 10</span>
+          <span><i class="fact-icon" aria-hidden="true">📍</i> Bắc Ninh, Việt Nam</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Thẻ giới thiệu cá nhân">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="float-chip chip-one"><span class="emoji" aria-hidden="true">⚽</span><span>Luôn năng động</span></div>
+        <div class="float-chip chip-two"><span class="emoji" aria-hidden="true">💡</span><span>Thích tìm tòi</span></div>
+        <article class="profile-card">
+          <div class="card-top"><span>Personal profile</span><span class="card-status"><span class="live-dot"></span> Đang phát triển</span></div>
+          <div class="avatar" aria-hidden="true"><span>T</span><i class="spark">✦</i></div>
+          <h2 class="profile-name">Nguyễn Duy Toàn</h2>
+          <p class="profile-role">Học sinh · Người ham khám phá</p>
+          <div class="profile-tags"><span class="tag">Thể thao</span><span class="tag">Công nghệ</span><span class="tag">Khoa học</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">01 / Về mình</div>
+        <h2>Mỗi ngày là một cơ hội<br>để <span class="gradient-text">khám phá nhiều hơn.</span></h2>
+        <p class="section-desc">Một chút về con người mình, những điều mình quan tâm và cách mình muốn trưởng thành.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel about-main reveal">
+          <p>Xin chào! Mình là <strong>Toàn</strong>, hiện đang học lớp 10 tại <strong>THPT FPT Bắc Ninh</strong>. Mình thích tìm hiểu những điều mới, đặc biệt là các chủ đề liên quan đến khoa học, công nghệ và thế giới xung quanh.</p>
+          <p>Ngoài giờ học, mình thích vận động, chơi game cùng bạn bè và nghe nhạc EDM để thư giãn. Mình cũng thích những chuyến đi xa vì đó là dịp trải nghiệm điều mới và có thêm kỷ niệm.</p>
+          <p>Mình chưa cần phải giỏi mọi thứ ngay lập tức — điều quan trọng là luôn tò mò, dám thử và không ngừng cải thiện bản thân.</p>
+        </article>
+        <div class="mini-stats reveal">
+          <article class="panel stat"><span class="stat-number">01</span><span class="stat-label">Luôn giữ tinh thần<br>ham học hỏi</span></article>
+          <article class="panel stat"><span class="stat-number">∞</span><span class="stat-label">Ý tưởng mới để<br>khám phá mỗi ngày</span></article>
+          <article class="panel stat"><span class="stat-number">Team</span><span class="stat-label">Trân trọng tình bạn<br>và làm việc nhóm</span></article>
+          <article class="panel stat"><span class="stat-number">Next</span><span class="stat-label">Không ngừng thử sức<br>với điều mới mẻ</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">02 / Sở thích</div>
+        <h2>Những điều làm nên<br><span class="gradient-text">“chất riêng” của mình.</span></h2>
+        <p class="section-desc">Mình thích cân bằng giữa học tập, vận động, giải trí và những khoảng thời gian dành cho bản thân.</p>
+      </div>
+      <div class="interest-grid">
+        <article class="panel interest-card reveal"><div class="interest-icon" aria-hidden="true">⚽</div><h3>Bóng đá & cầu lông</h3><p>Mình thích vận động, phối hợp cùng đồng đội và cảm giác nỗ lực để chơi tốt hơn sau mỗi trận.</p></article>
+        <article class="panel interest-card reveal"><div class="interest-icon" aria-hidden="true">🧪</div><h3>Toán & khoa học</h3><p>Mình hứng thú với việc tìm ra lời giải, hiểu nguyên lý và khám phá cách mọi thứ hoạt động.</p></article>
+        <article class="panel interest-card reveal"><div class="interest-icon" aria-hidden="true">💻</div><h3>Công nghệ & game</h3><p>Mình thích tìm hiểu thiết bị công nghệ, khám phá game và học cách tận dụng công nghệ hữu ích.</p></article>
+        <article class="panel interest-card reveal"><div class="interest-icon" aria-hidden="true">🎧</div><h3>EDM & âm nhạc</h3><p>Những giai điệu EDM giàu năng lượng giúp mình thư giãn, tạo cảm hứng và thêm tập trung.</p></article>
+      </div>
+    </section>
+
+    <section id="goals" class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">03 / Mục tiêu</div>
+        <h2>Không cần hoàn hảo,<br>chỉ cần <span class="gradient-text">tiến bộ mỗi ngày.</span></h2>
+      </div>
+      <div class="goals-layout">
+        <article class="panel quote-panel reveal">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote>Điều thú vị nhất không phải là biết hết mọi thứ, mà là luôn có điều mới để mình khám phá.</blockquote>
+          <p>Một suy nghĩ mình muốn giữ trên hành trình trưởng thành.</p>
+        </article>
+        <div class="panel goal-list reveal">
+          <article class="goal-row"><span class="goal-num">01</span><div><h3>Học tập chủ động hơn</h3><p>Xây dựng nền tảng kiến thức vững chắc, biết đặt câu hỏi và tìm hiểu sâu thay vì chỉ học thuộc.</p></div></article>
+          <article class="goal-row"><span class="goal-num">02</span><div><h3>Phát triển kỹ năng</h3><p>Rèn luyện giao tiếp, tư duy giải quyết vấn đề và khả năng làm việc với mọi người.</p></div></article>
+          <article class="goal-row"><span class="goal-num">03</span><div><h3>Trải nghiệm nhiều hơn</h3><p>Tham gia hoạt động tập thể, khám phá địa điểm mới và lưu lại những kỷ niệm đáng nhớ.</p></div></article>
+          <article class="goal-row"><span class="goal-num">04</span><div><h3>Biến ý tưởng thành sản phẩm</h3><p>Từng bước học thêm công cụ số để tự tạo những dự án nhỏ hữu ích và sáng tạo.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">04 / Góc học tập</div>
+        <h2>Những chủ đề mình<br><span class="gradient-text">đã và đang tìm hiểu.</span></h2>
+        <p class="section-desc">Một vài ví dụ về những nội dung học tập giúp mình mở rộng góc nhìn và luyện cách trình bày ý tưởng.</p>
+      </div>
+      <div class="project-grid">
+        <article class="panel project-card reveal"><span class="project-type">Sinh học · Môi trường</span><h3>Sinh học và phát triển bền vững</h3><p>Tìm hiểu mối liên hệ giữa sinh học, bảo vệ môi trường và cách con người sử dụng tài nguyên có trách nhiệm.</p><div class="project-foot">Khoa học gắn với đời sống ↗</div></article>
+        <article class="panel project-card reveal"><span class="project-type">Lịch sử · Văn minh</span><h3>Khám phá văn minh Ấn Độ</h3><p>Khám phá những thành tựu, di sản và đóng góp của một trong những nền văn minh lớn trong lịch sử nhân loại.</p><div class="project-foot">Học từ quá khứ ↗</div></article>
+        <article class="panel project-card reveal"><span class="project-type">Sáng tạo số</span><h3>Trình bày kiến thức trực quan</h3><p>Thử tổ chức thông tin thành bài thuyết trình, sơ đồ tư duy và nội dung số rõ ràng, dễ hiểu hơn.</p><div class="project-foot">Ý tưởng → Sản phẩm ↗</div></article>
+      </div>
+
+      <div class="panel study-upload reveal" aria-labelledby="uploadTitle">
+        <div class="study-upload-head">
+          <div>
+            <h3 id="uploadTitle">📁 Tủ tài liệu của mình</h3>
+            <p>Tải bài tập, tài liệu, hình ảnh hoặc sản phẩm học tập lên để lưu và tải xuống lại trên thiết bị này.</p>
+          </div>
+          <span class="upload-count" id="uploadCount">0 tệp đã lưu</span>
+        </div>
+        <input class="upload-input" id="studyFileInput" type="file" multiple
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.png,.jpg,.jpeg,.webp,.zip,.html">
+        <label class="upload-drop" id="uploadDrop" for="studyFileInput">
+          <span class="upload-symbol" aria-hidden="true">↑</span>
+          <span><strong>Chọn tệp để tải lên</strong><small>Hoặc kéo thả tệp vào đây · Tối đa 25 MB mỗi tệp</small></span>
+        </label>
+        <div class="upload-toolbar">
+          <span class="upload-status" id="uploadStatus" role="status" aria-live="polite">Chưa có tệp nào được thêm.</span>
+          <button class="btn btn-secondary" type="button" id="clearFilesBtn" style="padding:9px 13px;font-size:12px">Xóa tất cả tệp</button>
+        </div>
+        <div class="upload-list" id="uploadList">
+          <div class="upload-empty">Các tệp bạn thêm sẽ xuất hiện ở đây.</div>
+        </div>
+        <p class="upload-note">Lưu ý: Do website dùng GitHub Pages dạng tĩnh, tệp được lưu trong bộ nhớ trình duyệt (IndexedDB) của thiết bị này, không tải lên máy chủ và không tự xuất hiện với khách truy cập khác. Hãy giữ bản gốc của tài liệu ở nơi an toàn.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="panel contact-panel reveal">
+        <div><div class="section-kicker">05 / Kết nối</div><h2>Một hành trình thú vị hơn khi có những người cùng khám phá.</h2><p>Cảm ơn bạn đã ghé thăm trang cá nhân của mình. Hy vọng chúng ta sẽ có dịp cùng học hỏi, chia sẻ ý tưởng hoặc tham gia những dự án thật hay!</p></div>
+        <div class="contact-details" aria-label="Thông tin liên hệ">
+          <a class="contact-link" href="tel:0325767090"><span class="contact-link-icon" aria-hidden="true">☎</span><span><small>Số điện thoại</small><strong>0325767090</strong></span></a>
+          <a class="contact-link" href="mailto:duytoannguyensky11@gmail.com"><span class="contact-link-icon" aria-hidden="true">✉</span><span><small>Email</small><strong>duytoannguyensky11@gmail.com</strong></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <div>
+        <span>© <span id="year"></span> <strong>Nguyễn Duy Toàn</strong>. Được tạo bằng sự tò mò và một chút sáng tạo.</span>
+        <div class="footer-contact" style="margin-top:10px">
+          <a href="tel:0325767090">☎ 0325767090</a>
+          <a href="mailto:duytoannguyensky11@gmail.com">✉ duytoannguyensky11@gmail.com</a>
+        </div>
+      </div>
+      <a class="back-top" href="#home">Về đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+      menuToggle.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-label', 'Mở menu');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Khu vực tài liệu: lưu cục bộ trong trình duyệt bằng IndexedDB.
+    const fileInput = document.getElementById('studyFileInput');
+    const uploadDrop = document.getElementById('uploadDrop');
+    const uploadList = document.getElementById('uploadList');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const uploadCount = document.getElementById('uploadCount');
+    const clearFilesBtn = document.getElementById('clearFilesBtn');
+    const MAX_FILE_SIZE = 25 * 1024 * 1024;
+    const DB_NAME = 'toan-study-library';
+    const STORE_NAME = 'study-files';
+    let studyDb = null;
+
+    function openStudyDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('Trình duyệt không hỗ trợ lưu tệp cục bộ.'));
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Không mở được kho lưu tệp.'));
+      });
+    }
+
+    function dbRequest(mode, action) {
+      return new Promise((resolve, reject) => {
+        if (!studyDb) return reject(new Error('Kho lưu tệp chưa sẵn sàng.'));
+        const tx = studyDb.transaction(STORE_NAME, mode);
+        const store = tx.objectStore(STORE_NAME);
+        let req;
+        try { req = action(store); } catch (error) { reject(error); return; }
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('Không thể thực hiện thao tác với tệp.'));
+      });
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function formatUploadDate(value) {
+      return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+    }
+
+    function makeFileElement(file) {
+      const row = document.createElement('article');
+      row.className = 'upload-file';
+      const main = document.createElement('div');
+      main.className = 'upload-file-main';
+      const icon = document.createElement('span');
+      icon.className = 'upload-file-icon';
+      icon.textContent = '📄';
+      icon.setAttribute('aria-hidden', 'true');
+      const details = document.createElement('div');
+      details.style.minWidth = '0';
+      const name = document.createElement('div');
+      name.className = 'upload-file-name';
+      name.textContent = file.name;
+      const info = document.createElement('div');
+      info.className = 'upload-file-info';
+      info.textContent = `${formatFileSize(file.size)} · Đã thêm ${formatUploadDate(file.uploadedAt)}`;
+      details.append(name, info);
+      main.append(icon, details);
+      const actions = document.createElement('div');
+      actions.className = 'upload-file-actions';
+      const download = document.createElement('button');
+      download.type = 'button';
+      download.className = 'upload-action';
+      download.textContent = 'Tải xuống';
+      download.addEventListener('click', () => {
+        const url = URL.createObjectURL(file.blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = file.name;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'upload-action delete';
+      remove.textContent = 'Xóa';
+      remove.addEventListener('click', async () => {
+        try {
+          await dbRequest('readwrite', store => store.delete(file.id));
+          await refreshFileList();
+          uploadStatus.textContent = 'Đã xóa tệp khỏi thư viện trên thiết bị này.';
+        } catch (error) { uploadStatus.textContent = error.message; }
+      });
+      actions.append(download, remove);
+      row.append(main, actions);
+      return row;
+    }
+
+    async function refreshFileList() {
+      const files = await dbRequest('readonly', store => store.getAll());
+      files.sort((a, b) => b.uploadedAt - a.uploadedAt);
+      uploadList.replaceChildren();
+      uploadCount.textContent = `${files.length} tệp đã lưu`;
+      if (!files.length) {
+        const empty = document.createElement('div');
+        empty.className = 'upload-empty';
+        empty.textContent = 'Các tệp bạn thêm sẽ xuất hiện ở đây.';
+        uploadList.append(empty);
+        return;
+      }
+      files.forEach(file => uploadList.append(makeFileElement(file)));
+    }
+
+    async function saveSelectedFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      let saved = 0;
+      const rejected = [];
+      for (const file of files) {
+        if (file.size > MAX_FILE_SIZE) {
+          rejected.push(`${file.name} (lớn hơn 25 MB)`);
+          continue;
+        }
+        try {
+          await dbRequest('readwrite', store => store.add({
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            uploadedAt: Date.now(),
+            blob: file
+          }));
+          saved++;
+        } catch (error) {
+          rejected.push(`${file.name} (không đủ dung lượng hoặc lỗi lưu)`);
+        }
+      }
+      await refreshFileList();
+      uploadStatus.textContent = rejected.length
+        ? `Đã lưu ${saved} tệp. Chưa lưu được: ${rejected.join(', ')}.`
+        : `Đã lưu thành công ${saved} tệp trên thiết bị này.`;
+      fileInput.value = '';
+    }
+
+    fileInput.addEventListener('change', event => saveSelectedFiles(event.target.files));
+    ['dragenter', 'dragover'].forEach(type => uploadDrop.addEventListener(type, event => {
+      event.preventDefault(); uploadDrop.classList.add('dragover');
+    }));
+    ['dragleave', 'drop'].forEach(type => uploadDrop.addEventListener(type, event => {
+      event.preventDefault(); uploadDrop.classList.remove('dragover');
+    }));
+    uploadDrop.addEventListener('drop', event => saveSelectedFiles(event.dataTransfer.files));
+    clearFilesBtn.addEventListener('click', async () => {
+      const files = await dbRequest('readonly', store => store.count());
+      if (!files) { uploadStatus.textContent = 'Thư viện hiện chưa có tệp nào.'; return; }
+      if (!window.confirm('Bạn có chắc muốn xóa tất cả tệp đã lưu trên thiết bị này?')) return;
+      try {
+        await dbRequest('readwrite', store => store.clear());
+        await refreshFileList();
+        uploadStatus.textContent = 'Đã xóa toàn bộ tệp đã lưu trên thiết bị này.';
+      } catch (error) { uploadStatus.textContent = error.message; }
+    });
+
+    openStudyDb().then(db => {
+      studyDb = db;
+      refreshFileList().catch(error => { uploadStatus.textContent = error.message; });
+    }).catch(error => {
+      uploadStatus.textContent = error.message + ' Hãy thử dùng trình duyệt mới hơn.';
+      fileInput.disabled = true;
+      clearFilesBtn.disabled = true;
+    });
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
